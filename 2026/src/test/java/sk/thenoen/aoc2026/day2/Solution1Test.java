@@ -45,4 +45,36 @@ public class Solution1Test {
 		Assertions.assertEquals(3492, result);
 	}
 
+	@Test
+	void sample1b() {
+		final Solution solution = new Solution();
+		final long result = solution.solvePart2("day2/sample1b.txt");
+		System.out.println("result: " + result);
+		Assertions.assertEquals(33, result);
+	}
+
+	@Test
+	void sample2b() {
+		final Solution solution = new Solution();
+		final long result = solution.solvePart2("day2/sample2b.txt");
+		System.out.println("result: " + result);
+		Assertions.assertEquals(55, result);
+	}
+
+	@Test
+	void sample3b() {
+		final Solution solution = new Solution();
+		final long result = solution.solvePart2("day2/sample3b.txt");
+		System.out.println("result: " + result);
+		Assertions.assertEquals(103, result);
+	}
+
+	@Test
+	void solution2() {
+		final Solution solution = new Solution();
+		final long result = solution.solvePart2("day2/input.txt");
+		System.out.println("result: " + result);
+		Assertions.assertEquals(5749, result);
+	}
+
 }
