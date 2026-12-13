@@ -87,4 +87,28 @@ class SolutionTest {
 		System.out.println("result: " + result);
 		Assertions.assertEquals(303, result);
 	}
+
+	@Test
+	void sample4b() {
+		final Solution solution = new Solution();
+		final long result = solution.solvePart2("day3/sample4b.txt");
+		System.out.println("result: " + result);
+		Assertions.assertEquals(1, result);
+	}
+
+	@Test
+	void sample8b() {
+		final Solution solution = new Solution();
+		final long result = solution.solvePart2("day3/sample8b.txt");
+		System.out.println("result: " + result);
+		Assertions.assertEquals(5, result);
+	}
+
+	@Test
+	void solution2() {
+		final Solution solution = new Solution();
+		final long result = solution.solvePart2("day3/input.txt");
+		System.out.println("result: " + result);
+		Assertions.assertEquals(1147, result);
+	}
 }
