@@ -23,4 +23,12 @@ class SolutionTest {
 		Assertions.assertEquals(7936, result);
 	}
 
+	@Test
+	void part2() {
+		Solution solution = new Solution();
+		final long result = solution.solvePart2("day4/input.txt");
+		System.out.println("res: " + result);
+		Assertions.assertEquals(1532, result);
+	}
+
 }
