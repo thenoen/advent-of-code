@@ -17,8 +17,6 @@ public class Solution {
 
 	long solvePart1(List<Operation> operations) {
 
-
-
 		List<List<Operation>> combinations = new ArrayList<>();
 		for (Operation operation : operations) {
 			combinations.add(new CopyOnWriteArrayList<>(List.of(operation)));
@@ -36,12 +34,12 @@ public class Solution {
 
 		Set<String> options = new HashSet<>();
 		combinations.stream()
-				.map(this::applyCombination)
-				.forEach(options::add);
+					.map(this::applyCombination)
+					.forEach(options::add);
 
 		final BigInteger sum = options.stream()
-										 .map(BigInteger::new)
-										 .reduce(BigInteger.ZERO, (BigInteger t, BigInteger u) -> t.add(u));
+									  .map(BigInteger::new)
+									  .reduce(BigInteger.ZERO, (BigInteger t, BigInteger u) -> t.add(u));
 
 		return sum.longValue();
 	}
@@ -61,7 +59,33 @@ public class Solution {
 		return newOperations;
 	}
 
-	long solvePart2(String inputPath) {
-		return -1;
+	long solvePart2(List<Operation> operations) {
+
+		Set<String> reachableNumbers = new HashSet<>();
+		reachableNumbers.add("0");
+
+		List<String> numbersToTest = new ArrayList<>();
+		numbersToTest.add("0");
+
+		while (!numbersToTest.isEmpty()) {
+
+			List<String> newNumbersToTest = new ArrayList<>();
+			for (String number : numbersToTest) {
+				for (Operation operation : operations) {
+					final String result = operation.apply(number);
+					if (!reachableNumbers.contains(result) && result.length() < 5) {
+						reachableNumbers.add(result);
+						newNumbersToTest.add(result);
+					}
+				}
+			}
+			numbersToTest = newNumbersToTest;
+		}
+
+		final BigInteger sum = reachableNumbers.stream()
+									  .map(BigInteger::new)
+									  .reduce(BigInteger.ZERO, (BigInteger t, BigInteger u) -> t.add(u));
+
+		return sum.longValue();
 	}
 }
