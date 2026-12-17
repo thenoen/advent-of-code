@@ -10,6 +10,9 @@ public class Append extends Operation {
 
 	@Override
 	public String apply(String input) {
+		if (input == "0") {
+			return value;
+		}
 		return input + value;
 	}
 

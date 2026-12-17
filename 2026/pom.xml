@@ -12,8 +12,8 @@
 	<artifactId>2026</artifactId>
 
 	<properties>
-		<maven.compiler.source>23</maven.compiler.source>
-		<maven.compiler.target>23</maven.compiler.target>
+		<maven.compiler.source>25</maven.compiler.source>
+		<maven.compiler.target>25</maven.compiler.target>
 		<project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
 	</properties>
 
@@ -46,9 +46,9 @@
 				<groupId>org.apache.maven.plugins</groupId>
 				<artifactId>maven-compiler-plugin</artifactId>
 				<configuration>
-					<source>23</source>
-					<target>23</target>
-					<compilerArgs>--enable-preview</compilerArgs>
+					<source>25</source>
+					<target>25</target>
+<!--					<compilerArgs>&#45;&#45;enable-preview</compilerArgs>-->
 				</configuration>
 			</plugin>
 			<plugin>
@@ -57,7 +57,7 @@
 				<version>3.3.1</version>
 				<!--				<version>3.2.5</version>-->
 				<configuration>
-					<argLine>--enable-preview</argLine>
+<!--					<argLine>&#45;&#45;enable-preview</argLine>-->
 				</configuration>
 			</plugin>
 		</plugins>

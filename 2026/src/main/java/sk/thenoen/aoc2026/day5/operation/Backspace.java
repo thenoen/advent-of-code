@@ -4,6 +4,10 @@ public class Backspace extends Operation {
 
 	@Override
 	public String apply(String input) {
-		return input.substring(0, input.length() - 1);
+		String substring = input.substring(0, input.length() - 1);
+		if (substring.length() < 1) {
+			substring = "0";
+		}
+		return substring;
 	}
 }
